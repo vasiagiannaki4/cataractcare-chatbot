@@ -1,0 +1,744 @@
+{
+  "locale": "en-GB",
+  "localeName": "English (UK)",
+  "contentVersion": "1.0.0",
+  "clinicalReviewStatus": "academic_prototype_en_gb",
+  "product": {
+    "name": "CataractCare",
+    "subtitle": "Your personal cataract recovery companion",
+    "tagline": "By your side, every step of recovery.",
+    "welcomeMessage": "Welcome to CataractCare. I'm here to help you navigate your recovery following cataract surgery. How can I help you today?",
+    "disclaimer": "CataractCare is an academic prototype providing educational information and recovery support. It does not provide diagnosis, prescribe medication or replace professional medical advice. Do not enter real personal or medical information.",
+    "fallbackMessage": "I'm sorry, I cannot reliably answer that question. Please consult your discharge instructions or contact your healthcare team for personalised advice.",
+    "ambiguousSymptomMessage": "Because I cannot assess your eye or confirm whether a symptom is safe, please contact your surgical team, Moorfields Direct (020 7566 2345), or an eye urgent care service for advice. If your vision has worsened, you have severe or increasing pain, new flashes or floaters, a dark shadow, increasing redness or swelling, or unusual discharge, seek urgent eye assessment straight away.",
+    "noAffiliationNote": "CataractCare is an independent academic prototype. It is not affiliated with, endorsed by, or connected to the NHS or Moorfields Eye Hospital.",
+    "notValidatedNote": "Academic prototype: designed in English (UK) with reference to published clinical guidance and preliminary ophthalmologist feedback; not clinically validated or formally approved for clinical deployment.",
+    "demoBanner": "Demonstration mode: Fictional patient data is shown for illustration. Check your own hospital discharge sheet for your real treatment plan."
+  },
+  "navigation": {
+    "skipToMain": "Skip to main content",
+    "mainMenu": "Main menu",
+    "urgentButton": "I have an urgent concern",
+    "cards": [
+      {
+        "id": "recovery-today",
+        "title": "My recovery today",
+        "description": "Recovery day, today's drops, and golden rules."
+      },
+      {
+        "id": "eye-drops",
+        "title": "My eye drops",
+        "description": "Schedule, dose log, reminders, and drop steps."
+      },
+      {
+        "id": "guidance",
+        "title": "Recovery guidance",
+        "description": "Vision, walking, exercise, lifting, hygiene, and driving."
+      },
+      {
+        "id": "appointment",
+        "title": "My follow-up appointment",
+        "description": "View or save your clinic review and reminder."
+      },
+      {
+        "id": "contact",
+        "title": "Contact my care team",
+        "description": "Verified Moorfields urgent and routine numbers."
+      }
+    ]
+  },
+  "accessibilityToolbar": {
+    "regionLabel": "Accessibility and display controls",
+    "fontSizeLabel": "Text size",
+    "fontSizes": {
+      "standard": "Standard",
+      "large": "Large",
+      "xlarge": "Extra-large"
+    },
+    "displayModeLabel": "Display",
+    "displayModes": {
+      "soft-light": "Soft light",
+      "dark": "Dark",
+      "high-contrast": "Black & white"
+    },
+    "ttsLabel": "Read aloud (English UK)",
+    "autoReadLabel": "Auto-read new replies aloud",
+    "playLabel": "Read reply",
+    "pauseLabel": "Pause",
+    "resumeLabel": "Resume",
+    "stopLabel": "Stop",
+    "replayLabel": "Replay",
+    "ttsUnsupported": "English read-aloud speech synthesis is not supported in this browser. All information remains visible as text.",
+    "settingsLabel": "Settings",
+    "settingsTitle": "CataractCare settings",
+    "settingsCloseLabel": "Close settings",
+    "settingsAudioHeading": "Audio reading preference",
+    "settingsAudioHint": "Automatically read each new CataractCare response aloud in English (UK).",
+    "settingsDemoHeading": "Demonstration data",
+    "settingsDemoHint": "Reset the fictional schedule, self-reported checklist, follow-up note, and conversation back to default demonstration data.",
+    "resetDemoLabel": "Reset demonstration data",
+    "resetDemoConfirm": "Reset demonstration schedule, checklists, appointment and chat back to the fictional default data?",
+    "resetDemoConfirmYes": "Yes, reset demonstration data",
+    "resetDemoDone": "Demonstration data has been reset to fictional defaults."
+  },
+  "chat": {
+    "regionLabel": "CataractCare conversation",
+    "composerRegionLabel": "Ask CataractCare conversation bar",
+    "inputLabel": "Ask CataractCare a question",
+    "inputPlaceholder": "Type your question, e.g. How do I put my drops in?",
+    "emptyInputError": "Please enter a question before pressing Send.",
+    "sendButton": "Send",
+    "micButton": "Voice input",
+    "micStopButton": "Stop listening",
+    "micUnsupported": "English voice input is not supported in this browser. You can type your question or use the large navigation buttons instead.",
+    "micPrivacyTitle": "Before you use voice input (English UK)",
+    "micPrivacyBody": "Voice input uses your browser's built-in English speech recognition service. Depending on your browser and device, spoken audio may be processed by your browser provider. Please do not speak real personal or medical details. You will be able to review and edit the text before sending, or you can type or use the buttons instead.",
+    "micAllowStart": "Start voice input",
+    "micCancel": "Use typing instead",
+    "micListening": "Listening in English (UK)… speak clearly, then press Stop listening when finished.",
+    "micPermissionDenied": "Microphone permission was not granted. You can type your question or use the navigation buttons instead.",
+    "micGenericError": "Speech could not be recognised clearly. Please try again or type your question.",
+    "micEmptyTranscriptError": "The transcript is empty. Please type or record again before sending.",
+    "micReviewTitle": "Review your spoken question before sending",
+    "micReviewLabel": "Recognised speech (you can edit this text before sending)",
+    "micReviewSubmit": "Send this question",
+    "micReviewRetry": "Record again",
+    "micReviewDiscard": "Discard",
+    "readAloudMessage": "Read this message aloud",
+    "sourcePrefix": "Reference source:",
+    "quickPromptsHeading": "Common recovery questions",
+    "quickPrompts": [
+      "When will my vision recover?",
+      "How do I put my drops in?",
+      "When can I go outside for a walk?",
+      "Can I bend down or lift shopping?",
+      "When can I resume exercise?",
+      "What warning signs should I watch for?"
+    ],
+    "youLabel": "You",
+    "botLabel": "CataractCare",
+    "urgentOverrideBanner": "Urgent eye safety guidance — routine topics have been paused so you can access prompt professional assessment.",
+    "multiTopicHeader": "You asked about more than one topic. Here is the guidance for each:",
+    "contextFollowUpNote": "Following on from our previous topic:",
+    "confirmDosePrompt": "Please select the exact scheduled dose you want to record as self-reported:",
+    "doseAlreadyRecorded": "That dose is already recorded as self-reported for today. No duplicate entry was added.",
+    "doseRecordedSuccess": "Recorded as self-reported for today. Remember: CataractCare only stores what you choose to record on this device.",
+    "noPrescriptionNotice": "No eye drop schedule is currently saved in CataractCare. CataractCare never invents or assumes a prescription. Please check your hospital discharge instructions or contact your surgical team or pharmacy.",
+    "missingAppointmentNotice": "No follow-up appointment is currently saved. CataractCare is not connected to hospital booking systems. Please check your discharge letter or contact your hospital's appointments team.",
+    "clearChatLabel": "Start fresh chat"
+  },
+  "dashboard": {
+    "heading": "My recovery today",
+    "demoTag": "Demonstration data (fictional)",
+    "recoveryDayLabel": "Recovery day",
+    "recoveryDayPrefix": "Day",
+    "surgeryDateLabel": "Surgery date (manually configured for demonstration)",
+    "surgeryDateHelp": "Change this date to see how your recovery day updates. Do not enter real identifiable records.",
+    "operatedEyeLabel": "Operated eye (demonstration)",
+    "nextDoseHeading": "Upcoming scheduled dose",
+    "noNextDose": "No remaining scheduled doses for today.",
+    "allDosesRecorded": "All demonstration doses listed for today have been marked as self-reported.",
+    "noScheduleHeading": "No eye drop schedule saved",
+    "noScheduleBody": "CataractCare does not assume or invent a prescription. Please refer to your printed hospital discharge instructions or contact your ophthalmology team or pharmacist.",
+    "checklistHeading": "Today's self-reported eye drop checklist",
+    "selfReportedBadge": "Self-reported",
+    "unrecordedNote": "Important: These records are self-reported only. An unrecorded dose does not necessarily mean a missed dose — you may simply not have logged it here.",
+    "markRecordedButton": "Record dose",
+    "recordedButton": "Self-reported",
+    "undoRecordButton": "Remove record",
+    "confirmDoseTitle": "Confirm self-reported dose",
+    "confirmDoseQuestion": "Please confirm you want to mark this specific dose as self-reported for today:",
+    "confirmYes": "Yes, record this dose",
+    "confirmNo": "Cancel",
+    "goldenRulesHeading": "Daily golden rules",
+    "appointmentSummaryHeading": "Follow-up appointment",
+    "manageAppointmentLink": "View or edit appointment details",
+    "urgentCardHeading": "Worried about your eye today?",
+    "urgentCardBody": "If you have worsening vision, severe or increasing pain, redness, swelling, unusual discharge, or new flashes or floaters, seek urgent eye assessment straight away.",
+    "toggleEmptyScheduleLabel": "Test missing prescription state (clear schedule)",
+    "restoreDemoScheduleLabel": "Restore demonstration prescription",
+    "addDropHeading": "Add a demonstration eye drop entry",
+    "dropNameLabel": "Medicine label (fictional or from your discharge sheet)",
+    "dropEyeLabel": "Eye to treat",
+    "dropTimesLabel": "Times (comma-separated, 24-hour, e.g. 08:00, 20:00)",
+    "dropNotesLabel": "Prescribed quantity & notes (e.g. 1 drop, wait 5 mins between drops)",
+    "addDropButton": "Add to local schedule",
+    "removeDropButton": "Remove",
+    "dropNameError": "Please enter a medicine label from your discharge instructions.",
+    "dropTimesError": "Please enter at least one time in 24-hour HH:MM format (e.g. 08:00, 20:00).",
+    "scheduleDisclaimer": "Always follow your own written hospital discharge prescription. Never change your drops or timings without advice from your surgical team or pharmacist.",
+    "dismissLabel": "Dismiss"
+  },
+  "reminders": {
+    "heading": "Eye drop reminders",
+    "honestWarningTitle": "Important limitation of browser reminders",
+    "honestWarningBody": "Browser reminders only work reliably while this web page is open and your device is awake. They may not alert you when the browser or tab is closed. For reliable daily alerts, please also set a repeating alarm on your mobile phone, watch, or calendar app.",
+    "enableBrowserLabel": "Enable in-browser reminders while page is open",
+    "disableBrowserLabel": "Disable in-browser reminders",
+    "notificationUnsupported": "Browser desktop notifications are not available here; an on-screen alert will still appear while this page stays open, and you can download calendar reminders below.",
+    "notificationDenied": "Browser notification permission was declined. You can still use phone alarms or download the calendar file below.",
+    "notificationActive": "In-browser reminders are active while this tab remains open.",
+    "downloadCalendarButton": "Download calendar reminders (.ics)",
+    "phoneAlarmHeading": "Reliable alternatives (recommended)",
+    "phoneAlarmTips": [
+      "Set repeating daily alarms on your mobile phone or bedside alarm clock matching your written discharge times.",
+      "Download the .ics calendar file above to import reminder times into Apple Calendar, Google Calendar, or Outlook.",
+      "Pair your drop times with regular daily routines (such as breakfast, lunch, evening meal, and bedtime) if your prescription allows."
+    ]
+  },
+  "appointment": {
+    "heading": "My follow-up appointment",
+    "notConnectedNotice": "CataractCare is not connected to NHS or hospital booking systems. Details saved here are stored only on this device for your own reference.",
+    "demoBadge": "Fictional demonstration appointment",
+    "editHeading": "Manually enter or update appointment details",
+    "dateLabel": "Appointment date",
+    "timeLabel": "Appointment time",
+    "locationLabel": "Hospital or clinic location",
+    "clinicianLabel": "Clinic or format (e.g. face-to-face or telephone review)",
+    "notesLabel": "Notes (for example, questions to ask your team — avoid personal ID or NHS numbers)",
+    "saveButton": "Save appointment locally",
+    "clearButton": "Clear saved appointment",
+    "restoreDemoButton": "Load fictional demonstration appointment",
+    "validationError": "Please enter an appointment date, time, and hospital or clinic location.",
+    "savedConfirmation": "Appointment details saved locally on this device.",
+    "clearedConfirmation": "Saved appointment cleared.",
+    "missingHeading": "No follow-up appointment saved",
+    "missingBody": "If you have not received a follow-up appointment date or need to check or change an appointment, please check your discharge letter or contact your hospital's outpatient appointments team directly (for Moorfields City Road reference: 020 7566 2357).",
+    "reminderToggleLabel": "Show an on-screen reminder in CataractCare for this appointment",
+    "downloadIcsButton": "Download appointment calendar file (.ics)"
+  },
+  "urgentScreen": {
+    "heading": "Urgent eye help — seek prompt professional assessment",
+    "subheading": "CataractCare cannot examine your eye, diagnose a complication, or confirm that a symptom is safe.",
+    "doNotWaitBanner": "Do not wait for a routine follow-up appointment if you have concerning eye symptoms after cataract surgery.",
+    "noDiagnosisNote": "Having none of the symptoms listed below does not guarantee that your eye is safe. If something feels wrong or you are unsure, contact your surgical team or an ophthalmic nurse helpline.",
+    "symptomsHeading": "Symptoms needing prompt professional eye assessment",
+    "symptoms": [
+      "Sudden loss, clouding, or worsening of vision",
+      "Severe or worsening eye pain (not relieved by simple advice given at discharge)",
+      "Increasing redness or swelling of the eye or eyelids",
+      "New flashes of light or a sudden increase in floaters (dots, spots, or lines)",
+      "A dark curtain, veil, or shadow moving across your vision",
+      "Unusual, sticky, yellow/green, or excessive discharge from the eye"
+    ],
+    "contactsHeading": "Verified professional support options (reference clinical setting: Moorfields Eye Hospital)",
+    "returnToChat": "Return to conversation"
+  },
+  "contactsScreen": {
+    "heading": "Contact my care team",
+    "notMonitoredNotice": "Important: CataractCare does not directly connect you to a clinician and nobody monitors messages typed in this application. To speak with a healthcare professional, please use the verified hospital contact details below or your own hospital's discharge card.",
+    "urgentSectionHeading": "Urgent eye emergencies and ophthalmic clinical advice",
+    "routineSectionHeading": "Routine enquiries, appointments, pharmacy and support",
+    "officialContactPageLabel": "Open official Moorfields Contact Us page"
+  },
+  "guidanceScreen": {
+    "heading": "Recovery guidance",
+    "priorityNote": "Key topics prioritised from published clinical guidance and preliminary ophthalmologist feedback on common patient questions.",
+    "priorityBadge": "Key recovery topic",
+    "askInChatButton": "Open in chat",
+    "readAloudButton": "Read aloud",
+    "filterAll": "All topics",
+    "filterMedication": "Eye drops",
+    "filterRecovery": "Daily recovery",
+    "filterSafety": "Safety & contacts"
+  },
+  "goldenRules": [
+    {
+      "id": "gr-drops",
+      "title": "Use your prescribed eye drops as directed",
+      "detail": "Wash your hands first, check the label and correct eye, avoid touching your eye with the bottle tip, and leave at least 5 minutes between different drops.",
+      "intentId": "I4"
+    },
+    {
+      "id": "gr-protect",
+      "title": "Protect your operated eye — never rub or press it",
+      "detail": "Follow your discharge instructions for wearing your protective eye shield while sleeping, and wear sunglasses or glasses outdoors in bright or windy weather.",
+      "intentId": "I9"
+    },
+    {
+      "id": "gr-hygiene",
+      "title": "Keep soap and water out of your eye",
+      "detail": "You can wash and shower with care, keeping soap, shampoo, and splash water away from the operated eye. Avoid eye makeup and swimming as instructed.",
+      "intentId": "I10"
+    },
+    {
+      "id": "gr-activity",
+      "title": "Pace activity, avoid heavy lifting and strenuous strain",
+      "detail": "Gentle walking is usually fine as advised, taking care on stairs. Follow your surgical team's restrictions on bending down, lifting heavy objects, and strenuous exercise.",
+      "intentId": "I13"
+    },
+    {
+      "id": "gr-safety",
+      "title": "Seek urgent help promptly if warning signs appear",
+      "detail": "Contact eye urgent care straight away for worsening vision, severe or increasing pain, increasing redness or swelling, unusual discharge, flashes, floaters, or a dark shadow.",
+      "intentId": "I15"
+    }
+  ],
+  "sources": {
+    "moorfields_cataract": {
+      "id": "moorfields_cataract",
+      "label": "Moorfields Eye Hospital — Cataract: diagnosis and treatment",
+      "organization": "Moorfields Eye Hospital NHS Foundation Trust",
+      "url": "https://www.moorfields.nhs.uk/eye-conditions/cataract/diagnosis-and-treatment"
+    },
+    "moorfields_drops": {
+      "id": "moorfields_drops",
+      "label": "Moorfields Eye Hospital — How to use your eye drops",
+      "organization": "Moorfields Eye Hospital NHS Foundation Trust",
+      "url": "https://www.moorfields.nhs.uk/for-patients/information-hub/how-to-use-your-eye-drops"
+    },
+    "moorfields_aftercare": {
+      "id": "moorfields_aftercare",
+      "label": "Moorfields Eye Hospital — Aftercare",
+      "organization": "Moorfields Eye Hospital NHS Foundation Trust",
+      "url": "https://www.moorfields.nhs.uk/for-patients/plan-your-visit/aftercare"
+    },
+    "moorfields_ae": {
+      "id": "moorfields_ae",
+      "label": "Moorfields Eye Hospital — A&E Emergency Eye Care",
+      "organization": "Moorfields Eye Hospital NHS Foundation Trust",
+      "url": "https://www.moorfields.nhs.uk/ae"
+    },
+    "moorfields_contact": {
+      "id": "moorfields_contact",
+      "label": "Moorfields Eye Hospital — Contact us",
+      "organization": "Moorfields Eye Hospital NHS Foundation Trust",
+      "url": "https://www.moorfields.nhs.uk/contact-us"
+    },
+    "nhs_cataract": {
+      "id": "nhs_cataract",
+      "label": "NHS — Cataract surgery",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/tests-and-treatments/cataract-surgery/"
+    },
+    "dvla_eyesight": {
+      "id": "dvla_eyesight",
+      "label": "GOV.UK — Driving eyesight rules (DVLA)",
+      "organization": "GOV.UK / DVLA",
+      "url": "https://www.gov.uk/driving-eyesight-rules"
+    },
+    "w3c_older": {
+      "id": "w3c_older",
+      "label": "W3C WAI — Developing Websites for Older People",
+      "organization": "W3C Web Accessibility Initiative",
+      "url": "https://www.w3.org/WAI/older-users/developing/"
+    }
+  },
+  "contacts": [
+    {
+      "id": "moorfields-ae",
+      "category": "urgent",
+      "name": "Moorfields A&E at City Road (24/7 Eye Emergencies Only)",
+      "description": "24-hour specialist eye Accident & Emergency department for urgent eye symptoms. Online emergency A&E video consultation is also listed on the Moorfields A&E page (9:00am–9:00pm, Monday to Sunday).",
+      "phone": "020 7253 3411",
+      "hours": "Open 24 hours a day, 7 days a week",
+      "address": "162 City Road, London, EC1V 2PD",
+      "url": "https://www.moorfields.nhs.uk/ae",
+      "urlLabel": "Moorfields A&E information & video consultation"
+    },
+    {
+      "id": "moorfields-direct",
+      "category": "urgent",
+      "name": "Moorfields Direct (Ophthalmic Nurse Helpline)",
+      "description": "Speak with experienced ophthalmic nurses for clinical eye advice and post-operative concerns.",
+      "phone": "020 7566 2345",
+      "hours": "9:00am to 9:00pm Monday to Friday; 9:00am to 5:00pm Saturdays",
+      "url": "https://www.moorfields.nhs.uk/ae",
+      "urlLabel": "Moorfields urgent eye care information"
+    },
+    {
+      "id": "nhs-111",
+      "category": "urgent",
+      "name": "NHS 111 (Urgent Advice Outside Your Hospital Area)",
+      "description": "If you cannot reach your eye hospital directly and have sudden flashes, floaters, a dark shadow, or sudden blurred vision, call NHS 111 or use NHS 111 online.",
+      "phone": "111",
+      "hours": "24 hours a day, 7 days a week",
+      "url": "https://www.nhs.uk/tests-and-treatments/cataract-surgery/",
+      "urlLabel": "NHS cataract surgery urgent advice"
+    },
+    {
+      "id": "moorfields-switchboard",
+      "category": "routine",
+      "name": "Moorfields General Enquiries (Main Switchboard)",
+      "description": "For general non-urgent hospital enquiries and redirection to your care department.",
+      "phone": "020 7253 3411",
+      "url": "https://www.moorfields.nhs.uk/contact-us",
+      "urlLabel": "Official Moorfields Contact Us directory"
+    },
+    {
+      "id": "moorfields-bookings",
+      "category": "routine",
+      "name": "Moorfields Outpatient Appointments (City Road Reference)",
+      "description": "For queries about follow-up appointments or changing/cancelling appointments within two working days. Patients at other sites should use the location numbers on the official Contact Us page.",
+      "phone": "020 7566 2357",
+      "url": "https://www.moorfields.nhs.uk/contact-us",
+      "urlLabel": "View all clinic locations on Moorfields Contact Us"
+    },
+    {
+      "id": "moorfields-pharmacy",
+      "category": "routine",
+      "name": "Moorfields Pharmacy & Medicines Helpline",
+      "description": "For advice about Moorfields eye drops, drop aids, or medication questions. Pharmacy: 020 7566 2362; Pharmacy medicines helpline: 020 7566 2361.",
+      "phone": "020 7566 2361",
+      "hours": "Pharmacy: Monday to Friday, 9:00am to 5:30pm",
+      "url": "https://www.moorfields.nhs.uk/contact-us",
+      "urlLabel": "Moorfields Pharmacy contact details"
+    },
+    {
+      "id": "moorfields-pals",
+      "category": "routine",
+      "name": "Patient Advice and Liaison Service (PALS)",
+      "description": "Confidential advice, support, and help guiding you through hospital services.",
+      "phone": "020 7566 2324",
+      "hours": "Monday to Friday, 9:00am to 5:00pm",
+      "url": "https://www.moorfields.nhs.uk/contact-us",
+      "urlLabel": "Moorfields PALS details"
+    }
+  ],
+  "intents": {
+    "I1": {
+      "id": "I1",
+      "category": "medication",
+      "title": "Your prescribed eye drop schedule",
+      "shortLabel": "Eye drop schedule",
+      "summary": "Review your saved demonstration eye drop schedule and check when your next dose is due.",
+      "body": [
+        "Using your prescribed antibiotic and anti-inflammatory eye drops consistently as directed by your surgical team helps your eye heal safely and lowers the risk of infection.",
+        "Always check your printed hospital discharge prescription to confirm the exact eye drop names, strength, number of drops, and timings for your operated eye."
+      ],
+      "safetyNote": "CataractCare never invents or assumes a prescription. If no schedule is saved here, please follow your hospital discharge letter or contact your surgical team or pharmacy.",
+      "sourceIds": ["moorfields_aftercare", "moorfields_drops"],
+      "followUpPrompts": [
+        "Have I taken my drops today?",
+        "How do I put my drops in?",
+        "Can you remind me to take my drops?"
+      ]
+    },
+    "I2": {
+      "id": "I2",
+      "category": "medication",
+      "title": "Setting medication reminders",
+      "shortLabel": "Medication reminders",
+      "summary": "Configure optional local reminders based on your saved drop times, plus reliable phone alarm and calendar alternatives.",
+      "body": [
+        "You can turn on optional reminders in the My eye drops section based on the schedule saved on this device, and download a calendar (.ics) file for your phone or computer.",
+        "Please note: browser-based reminders may not fire when this web page or browser is closed or when your phone screen is locked. We do not rely on background browser notifications alone.",
+        "For dependable daily reminders, set repeating alarms on your mobile phone or clock, or import the calendar reminder file into your phone's calendar app."
+      ],
+      "sourceIds": ["moorfields_drops"],
+      "followUpPrompts": [
+        "When should I take my drops?",
+        "I forgot my morning drops"
+      ]
+    },
+    "I3": {
+      "id": "I3",
+      "category": "medication",
+      "title": "Track your eye drop doses (self-reported)",
+      "shortLabel": "Track eye drops",
+      "summary": "Review which doses you have self-reported today and confirm a specific dose to record it.",
+      "body": [
+        "You can keep a personal, self-reported log of today's scheduled eye drops in CataractCare. To prevent accidental duplicate entries, please confirm the exact scheduled dose you used.",
+        "Remember: an unrecorded dose simply means it has not been logged in this app — it is not assumed to be a missed dose."
+      ],
+      "sourceIds": ["moorfields_aftercare"],
+      "followUpPrompts": [
+        "When is my next dose?",
+        "I missed my medication"
+      ]
+    },
+    "I4": {
+      "id": "I4",
+      "category": "medication",
+      "title": "How to put in your eye drops safely",
+      "shortLabel": "How to use eye drops",
+      "summary": "Step-by-step eye drop administration instructions grounded in Moorfields Eye Hospital guidance.",
+      "body": [
+        "Always check your prescription label to confirm the right medicine, the right eye, and that the bottle is within its expiry date (and opened expiry period, commonly 28 days — check your bottle label).",
+        "Only instil the number of drops instructed by your clinician (usually one drop per dose). If you are using more than one type of drop in the same eye, leave at least a 5-minute gap (or follow your prescribed interval) so the second drop does not wash out the first."
+      ],
+      "steps": [
+        "Wash your hands thoroughly with soap and water before opening the bottle, and shake the bottle gently if instructed.",
+        "Check the medicine label, expiry date, and confirm which eye needs the drops.",
+        "Sit or lie down and tilt your head back. Gently pull down your lower eyelid to form a small pocket. (Optional Moorfields wrist-knuckle technique: make a loose fist with one hand to pull the lower eyelid down, and rest your other hand holding the bottle against your knuckles for steadiness.)",
+        "Look up and gently squeeze the prescribed amount (usually one drop) into the lower eyelid pocket, without letting the bottle tip touch your eye, eyelashes, or skin.",
+        "Close your eye gently and press lightly on the inner corner near your nose for 30 to 60 seconds to help absorption. Wipe any excess with a clean tissue.",
+        "Replace the cap carefully, wait at least 5 minutes before using a different type of eye drop in the same eye, and wash your hands afterwards."
+      ],
+      "safetyNote": "Some drops may sting briefly, but if irritation worsens or you notice concerning symptoms, contact your pharmacist or eye care team.",
+      "sourceIds": ["moorfields_drops"],
+      "followUpPrompts": [
+        "I cannot squeeze the bottle",
+        "When should I take my drops?",
+        "I forgot my morning drops"
+      ],
+      "priorityOphthalmologist": true
+    },
+    "I5": {
+      "id": "I5",
+      "category": "medication",
+      "title": "What to do if you missed or forgot a dose",
+      "shortLabel": "Forgotten dose",
+      "summary": "Safe guidance on missed eye drops without independently changing your prescribed schedule.",
+      "body": [
+        "What you should do after a missed dose depends on the specific eye drop medicine you have been prescribed and how close you are to your next scheduled dose.",
+        "Please check the patient information leaflet supplied with your medicine, or ask your pharmacist or ophthalmology surgical team for advice.",
+        "Do not take an extra or double dose to make up for a forgotten drop, and do not change your prescribed drop schedule without professional clinical advice."
+      ],
+      "safetyNote": "CataractCare cannot recommend additional doses or modify your prescribed regimen.",
+      "sourceIds": ["moorfields_aftercare", "moorfields_drops"],
+      "followUpPrompts": [
+        "Can you remind me to take my drops?",
+        "Contact my care team"
+      ]
+    },
+    "I6": {
+      "id": "I6",
+      "category": "medication",
+      "title": "Help with eye drop difficulties and supplies",
+      "shortLabel": "Drop difficulties & supplies",
+      "summary": "Practical options if you struggle to squeeze bottles, read small labels, or are running low on drops.",
+      "body": [
+        "Difficulty squeezing or aiming a bottle: Ask your pharmacist, clinic nurse, or ophthalmology team about eye drop compliance / administration aids or alternative bottle designs that make instilling drops easier.",
+        "Difficulty reading labels: Ask your pharmacist about large-print labels, colour-coded identification, or tactile markers so you can safely tell your bottles apart.",
+        "Running low on drops: Order further supplies before your bottle finishes so you do not run out. Note that Moorfields advises repeat prescriptions are normally requested through your GP, or check your hospital discharge instructions if you are still within your initial post-operative supply."
+      ],
+      "sourceIds": ["moorfields_drops", "moorfields_contact"],
+      "followUpPrompts": [
+        "How do I put my drops in?",
+        "Contact my care team"
+      ]
+    },
+    "I7": {
+      "id": "I7",
+      "category": "recovery",
+      "title": "Daily golden rules for safe recovery",
+      "shortLabel": "Daily golden rules",
+      "summary": "A concise daily checklist covering eye drops, eye protection, hygiene, pacing activity, and knowing when to get help.",
+      "body": [
+        "Consistent, careful self-care during the first weeks after cataract surgery supports smooth healing:"
+      ],
+      "steps": [
+        "Eye drops: Take your prescribed drops regularly as instructed, with clean hands and a 5-minute gap between different drops.",
+        "Eye protection: Never rub or press your operated eye. Use your protective shield at night as instructed, and wear glasses or sunglasses in bright or windy conditions.",
+        "Hygiene: Keep soap, shampoo, and water out of the operated eye when washing or showering, and avoid eye makeup and swimming as directed.",
+        "Activity: Walk and do gentle everyday tasks as advised, while following your surgical team's restrictions on bending down, heavy lifting, and strenuous exercise.",
+        "Warning signs: Seek prompt urgent eye assessment if you notice worsening vision, severe or increasing pain, increasing redness or swelling, unusual discharge, flashes, floaters, or a dark shadow."
+      ],
+      "sourceIds": ["moorfields_aftercare", "nhs_cataract", "moorfields_cataract"],
+      "followUpPrompts": [
+        "When will my vision recover?",
+        "What warning signs should I watch for?",
+        "How do I protect my eye while sleeping?"
+      ],
+      "priorityOphthalmologist": true
+    },
+    "I8": {
+      "id": "I8",
+      "category": "recovery",
+      "title": "Understanding vision recovery",
+      "shortLabel": "Vision recovery",
+      "summary": "What to expect as your vision settles after cataract surgery, and when changes need urgent review.",
+      "body": [
+        "Vision recovery varies from person to person, so no single timeline applies to everyone.",
+        "Immediately after surgery, your vision may be blurry for a few hours (partly due to dilating drops) and often takes several days to begin improving. Mild grittiness, watering, and sensitivity to bright light can also occur during early healing; wearing sunglasses can help with bright light.",
+        "Moorfields guidance notes that full healing typically takes around six weeks, and an optician check is usually recommended once healed if your glasses prescription needs updating.",
+        "However, your vision should not suddenly drop or steadily get worse."
+      ],
+      "safetyNote": "If your vision suddenly worsens, becomes noticeably more cloudy or blurred, or you develop dark shadows, flashes, or new floaters, seek urgent professional eye assessment immediately.",
+      "sourceIds": ["moorfields_cataract", "nhs_cataract"],
+      "followUpPrompts": [
+        "When can I drive again?",
+        "What warning signs should I watch for?",
+        "I have an urgent concern"
+      ],
+      "priorityOphthalmologist": true
+    },
+    "I9": {
+      "id": "I9",
+      "category": "recovery",
+      "title": "Protecting your operated eye",
+      "shortLabel": "Eye protection & sleeping",
+      "summary": "Guidance on eye shields, sleeping safely, avoiding rubbing, and protecting your eye from dust or wind.",
+      "body": [
+        "Do not rub, press, or touch your operated eye, even if it feels slightly itchy or gritty while healing.",
+        "Wear the plastic protective eye shield provided by your hospital while sleeping (including daytime naps) for as long as specified in your discharge instructions — this prevents accidental rubbing or pressure.",
+        "If you go outdoors in windy or dusty weather, wear glasses, sunglasses, or your shield as advised, and avoid dusty or dirty environments.",
+        "Follow your hospital's specific instructions on when to remove any initial eye dressing and how to keep your shield clean."
+      ],
+      "sourceIds": ["moorfields_aftercare", "nhs_cataract", "moorfields_cataract"],
+      "followUpPrompts": [
+        "Can I wash my hair or shower?",
+        "When can I go outside for a walk?"
+      ]
+    },
+    "I10": {
+      "id": "I10",
+      "category": "recovery",
+      "title": "Washing, showering and personal hygiene",
+      "shortLabel": "Personal hygiene",
+      "summary": "How to bathe, shower, and wash your hair safely while keeping water and soap away from your eye.",
+      "body": [
+        "Good hand hygiene is essential throughout your recovery, especially before handling your eye drops or touching around your face.",
+        "You can usually bathe or shower following cataract surgery, provided you take careful steps to prevent soap, shampoo, or water from entering the operated eye (for example, washing your hair with your head tilted back and keeping your eyes closed).",
+        "Do not wear eye makeup and do not go swimming (even with goggles) while your eye is healing — follow the exact timeframe in your hospital discharge instructions (Moorfields patient guidance commonly advises avoiding swimming and eye makeup for at least the first two weeks)."
+      ],
+      "sourceIds": ["moorfields_cataract", "nhs_cataract"],
+      "followUpPrompts": [
+        "How do I protect my eye while sleeping?",
+        "Review my daily golden rules"
+      ]
+    },
+    "I11": {
+      "id": "I11",
+      "category": "recovery",
+      "title": "Going outdoors and walking",
+      "shortLabel": "Going outdoors & walking",
+      "summary": "Safe guidance for stepping outside, walking, managing bright light, and avoiding wind or dust.",
+      "body": [
+        "According to NHS and Moorfields guidance, you should normally be able to walk safely early in your recovery, taking extra care on stairs or uneven ground while your vision and depth perception are adjusting.",
+        "Because your eye may be more sensitive to bright sunlight after cataract removal, wearing sunglasses outdoors can make going outside much more comfortable.",
+        "Wear glasses or your eye shield in windy weather and avoid dirty or dusty environments. Always follow your own individual discharge plan, especially if your surgeon gave specific precautions."
+      ],
+      "sourceIds": ["nhs_cataract", "moorfields_cataract"],
+      "followUpPrompts": [
+        "When can I resume exercise?",
+        "Can I bend down or lift shopping?",
+        "When can I drive again?"
+      ],
+      "priorityOphthalmologist": true
+    },
+    "I12": {
+      "id": "I12",
+      "category": "recovery",
+      "title": "Resuming exercise and physical activity",
+      "shortLabel": "Resuming exercise",
+      "summary": "Distinguishing light everyday movement from strenuous exercise, sports, and swimming.",
+      "body": [
+        "Light everyday activities — such as gentle walking, reading, watching television, and using a screen with regular rest breaks — are generally resumed much sooner than vigorous exercise.",
+        "Strenuous activities, contact or ball sports, gym workouts that involve straining, and swimming carry a higher risk of eye injury, raised eye pressure, or infection and should be avoided while your eye heals.",
+        "CataractCare cannot independently clear you to return to gym sessions or sports. Please follow the specific restrictions in your discharge sheet and confirm with your surgical team at your review."
+      ],
+      "sourceIds": ["moorfields_aftercare", "moorfields_cataract", "nhs_cataract"],
+      "followUpPrompts": [
+        "Can I bend down or lift shopping?",
+        "When can I go outside for a walk?"
+      ],
+      "priorityOphthalmologist": true
+    },
+    "I13": {
+      "id": "I13",
+      "category": "recovery",
+      "title": "Bending down, lifting objects and housework",
+      "shortLabel": "Bending & lifting",
+      "summary": "Guidance on avoiding strain from heavy lifting and bending over, following your surgical team's instructions.",
+      "body": [
+        "Both Moorfields and NHS aftercare guidance advise avoiding heavy lifting and strenuous bending over while your eye heals, because straining and bending down can temporarily raise pressure inside the eye.",
+        "If you need to pick something light up from a lower level, bend at your knees keeping your head upright rather than bending sharply from the waist, or ask for help with heavier shopping bags and household chores.",
+        "Because recovery needs differ between patients, CataractCare does not set a single universal weight limit or clearance date — please follow the exact restrictions given by your surgical team."
+      ],
+      "sourceIds": ["moorfields_aftercare", "moorfields_cataract", "nhs_cataract"],
+      "followUpPrompts": [
+        "When can I resume exercise?",
+        "Review my daily golden rules"
+      ],
+      "priorityOphthalmologist": true
+    },
+    "I14": {
+      "id": "I14",
+      "category": "recovery",
+      "title": "Returning to driving",
+      "shortLabel": "Resuming driving",
+      "summary": "Driving depends on your visual recovery, clinical advice, and meeting legal DVLA eyesight standards.",
+      "body": [
+        "Do not drive yourself home on the day of surgery, and do not resume driving until your vision has settled, you feel confident, you have followed your clinician's advice, and you legally meet the DVLA eyesight requirements.",
+        "Under UK DVLA eyesight rules, car drivers must be able to read a number plate from 20 metres away (about the length of 5 parked cars, wearing glasses or contact lenses if needed), meet the minimum visual acuity standard (at least 0.5 / 6/12 on the Snellen scale), and have an adequate field of vision. Bus and lorry drivers have stricter standards.",
+        "You must also check whether you need to notify the DVLA if an eyesight condition affects both eyes or your only seeing eye."
+      ],
+      "safetyNote": "CataractCare cannot assess your vision or determine whether you are legally fit to drive. Ask your consultant or optician if you are unsure.",
+      "sourceIds": ["dvla_eyesight", "moorfields_cataract", "nhs_cataract"],
+      "followUpPrompts": [
+        "When will my vision recover?",
+        "My follow-up appointment"
+      ]
+    },
+    "I15": {
+      "id": "I15",
+      "category": "safety",
+      "title": "Warning signs after cataract surgery",
+      "shortLabel": "Warning signs",
+      "summary": "Know the symptoms that require prompt professional eye assessment.",
+      "body": [
+        "Serious complications after cataract surgery are uncommon, but recognising warning signs early is vital to protect your sight.",
+        "Seek prompt professional eye assessment if you experience any of the following:"
+      ],
+      "steps": [
+        "Sudden loss, clouding, or worsening of your vision",
+        "Severe or worsening pain in or around your operated eye",
+        "Increasing redness or swelling of the eye or eyelids",
+        "Unusual, sticky, yellow/green, or excessive discharge",
+        "New flashes of light or a sudden increase in floaters (dots or lines)",
+        "A dark curtain or shadow moving across your vision"
+      ],
+      "safetyNote": "If you are experiencing any of these symptoms right now — or if you are worried about any unexpected change in your eye — use the urgent help pathway immediately.",
+      "sourceIds": ["moorfields_aftercare", "moorfields_ae", "nhs_cataract"],
+      "followUpPrompts": [
+        "I have an urgent concern",
+        "Contact my care team"
+      ]
+    },
+    "I16": {
+      "id": "I16",
+      "category": "safety",
+      "title": "Urgent eye help needed",
+      "shortLabel": "Obtain urgent help",
+      "summary": "Immediate professional assessment pathway for potentially concerning symptoms.",
+      "body": [
+        "Because you mentioned symptoms or a concern that may need urgent clinical assessment, please seek prompt professional eye care rather than waiting.",
+        "CataractCare cannot diagnose what is causing your symptoms and cannot confirm that your eye is safe.",
+        "Urgent contact options (Moorfields Eye Hospital reference setting): Call Moorfields Direct ophthalmic nurse helpline on 020 7566 2345 (Mon–Fri 9am–9pm, Sat 9am–5pm), attend Moorfields A&E at 162 City Road, London EC1V 2PD (open 24/7 for eye emergencies; switchboard 020 7253 3411), or access Moorfields A&E emergency video consultation (9am–9pm daily) via the Moorfields A&E webpage.",
+        "If you are outside the Moorfields area or cannot reach your surgical unit, contact your local Eye A&E department or call NHS 111 immediately."
+      ],
+      "safetyNote": "Do not drive yourself to A&E if your vision is affected or you are in severe pain.",
+      "sourceIds": ["moorfields_ae", "nhs_cataract"],
+      "followUpPrompts": [
+        "Open urgent help details",
+        "Contact my care team"
+      ]
+    },
+    "I17": {
+      "id": "I17",
+      "category": "safety",
+      "title": "Contacting your care team",
+      "shortLabel": "Contact care team",
+      "summary": "Verified Moorfields reference contact details separating urgent eye care from routine enquiries.",
+      "body": [
+        "Important: CataractCare does not connect you directly to a clinician and does not monitor messages. Always contact your hospital directly.",
+        "For urgent eye symptoms: Moorfields Direct ophthalmic nurse helpline is 020 7566 2345 (Mon–Fri 9am–9pm, Sat 9am–5pm). Moorfields A&E (162 City Road, London EC1V 2PD) is open 24/7 for eye emergencies (020 7253 3411).",
+        "For routine enquiries: Main switchboard 020 7253 3411; City Road outpatient appointments 020 7566 2357; Pharmacy medicines helpline 020 7566 2361 (Pharmacy 020 7566 2362, Mon–Fri 9am–5:30pm); PALS 020 7566 2324. If your surgery was at another hospital or site, check your discharge letter or the official contact directory."
+      ],
+      "sourceIds": ["moorfields_contact", "moorfields_ae"],
+      "followUpPrompts": [
+        "My follow-up appointment",
+        "I have an urgent concern"
+      ]
+    },
+    "I18": {
+      "id": "I18",
+      "category": "safety",
+      "title": "Your follow-up appointment",
+      "shortLabel": "Follow-up appointment",
+      "summary": "Review or manually update your local follow-up appointment note and optional reminder.",
+      "body": [
+        "Attending your post-operative follow-up (face-to-face or telephone review) lets your care team check how your eye is healing and answer personalised questions.",
+        "CataractCare is not connected to NHS or hospital booking systems. You can manually store a reference note of your appointment here and download a calendar reminder (.ics).",
+        "If you do not have an appointment date or need to rearrange one, please contact your hospital's outpatient appointments team directly."
+      ],
+      "sourceIds": ["moorfields_aftercare", "moorfields_contact"],
+      "followUpPrompts": [
+        "Contact my care team",
+        "When can I drive again?"
+      ]
+    }
+  }
+}
