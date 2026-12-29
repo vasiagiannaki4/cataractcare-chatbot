@@ -260,4 +260,109 @@ describe('CataractCare UI, Display Modes, Accessibility, Medication Checklist & 
 
     delete (window as unknown as Record<string, unknown>).SpeechRecognition
   })
+
+  it('provides supplementary "How do I prepare for surgery?" button in Recovery guidance without overcrowding Home, and renders I19 with TTS, sources and fasting follow-up', async () => {
+    const spokenUtterances: { lang: string; text: string }[] = []
+    const speakMock = vi.fn((u: { lang: string; text: string }) => {
+      spokenUtterances.push({ lang: u.lang, text: u.text })
+    })
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        speak: speakMock,
+        pause: vi.fn(),
+        resume: vi.fn(),
+        cancel: vi.fn(),
+        getVoices: () => [],
+      },
+    })
+    class MockUtterance {
+      text: string
+      lang = ''
+      rate = 1
+      pitch = 1
+      onstart: (() => void) | null = null
+      onend: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(text: string) {
+        this.text = text
+      }
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', MockUtterance)
+
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Home remains focused on the 5 post-operative navigation cards
+    expect(screen.queryByRole('button', { name: /How do I prepare for surgery\?/i })).not.toBeInTheDocument()
+
+    // Navigate to Recovery guidance
+    await user.click(screen.getByRole('button', { name: /Recovery guidance/i }))
+    const preOpCard = screen.getByTestId('pre-op-guidance-card')
+    const prepareBtn = within(preOpCard).getByRole('button', {
+      name: /How do I prepare for surgery\?/i,
+    })
+    expect(prepareBtn).toBeInTheDocument()
+
+    // Clicking the button asks I19 in the chat panel
+    await user.click(prepareBtn)
+
+    const chatPanel = screen.getByTestId('chat-panel')
+    expect(
+      within(chatPanel).getByRole('heading', { name: /Preparing for your cataract surgery/i })
+    ).toBeInTheDocument()
+    expect(
+      within(chatPanel).getByText(/Read the instructions provided by your surgical team\./i)
+    ).toBeInTheDocument()
+    expect(
+      within(chatPanel).getByText(
+        /Arrange transport home, as you should not drive yourself following surgery\./i
+      )
+    ).toBeInTheDocument()
+    expect(
+      within(chatPanel).getByText(
+        /Always follow the specific instructions provided by your hospital\./i
+      )
+    ).toBeInTheDocument()
+
+    // Verified NHS & Moorfields sources are displayed
+    expect(within(chatPanel).getByRole('link', { name: /NHS — Cataract surgery/i })).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/tests-and-treatments/cataract-surgery/'
+    )
+    expect(
+      within(chatPanel).getByRole('link', {
+        name: /Moorfields Eye Hospital — Cataract: diagnosis and treatment/i,
+      })
+    ).toHaveAttribute(
+      'href',
+      'https://www.moorfields.nhs.uk/eye-conditions/cataract/diagnosis-and-treatment'
+    )
+
+    // TTS read-aloud control is available on the I19 reply and speaks the guidance in en-GB
+    const readAloudButtons = within(chatPanel).getAllByRole('button', {
+      name: /Read this message aloud/i,
+    })
+    expect(readAloudButtons.length).toBeGreaterThanOrEqual(2)
+    await user.click(readAloudButtons[readAloudButtons.length - 1])
+    expect(speakMock).toHaveBeenCalledTimes(1)
+    expect(spokenUtterances[0].lang).toBe('en-GB')
+    expect(spokenUtterances[0].text).toContain('Preparing for your cataract surgery')
+
+    // Follow-up option for fasting/eating triggers dedicated pre-op fasting/medication response
+    await user.click(
+      within(chatPanel).getByRole('button', { name: /Can I eat before my operation\?/i })
+    )
+    expect(
+      within(chatPanel).getByRole('heading', {
+        name: /Eating, drinking and usual medication before cataract surgery/i,
+      })
+    ).toBeInTheDocument()
+    expect(
+      within(chatPanel).getByText(/Do not independently stop your usual medication/i)
+    ).toBeInTheDocument()
+
+    vi.unstubAllGlobals()
+  })
 })
+

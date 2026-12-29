@@ -16,11 +16,11 @@ describe('CataractCare Content Registry (English UK only, structured for future 
     const content = getClinicalContent('en-GB')
     expect(content.locale).toBe('en-GB')
     expect(content.localeName).toBe('English (UK)')
-    expect(Object.keys(content.intents)).toHaveLength(18)
+    expect(Object.keys(content.intents)).toHaveLength(19)
   })
 })
 
-describe('CataractCare Rule-Based NLU Engine — All 18 Intents (3+ formulations each)', () => {
+describe('CataractCare Rule-Based NLU Engine — All 19 Intents (3+ formulations each)', () => {
   const intentFormulations: Record<IntentId, string[]> = {
     I1: [
       'When should I take my drops?',
@@ -111,6 +111,14 @@ describe('CataractCare Rule-Based NLU Engine — All 18 Intents (3+ formulations
       'When is my follow-up appointment?',
       'How do I manage or reschedule my clinic review?',
       'I have not received my follow-up booking letter',
+    ],
+    I19: [
+      'What should I do prior to surgery?',
+      'How do I prepare for cataract surgery?',
+      'My operation is tomorrow. What should I do?',
+      'Can I eat before my operation?',
+      'Should I take my usual medication?',
+      'Do I need someone to take me home?',
     ],
   }
 
@@ -253,4 +261,89 @@ describe('Clinical Safety Architecture & Edge Cases', () => {
     expect(second.alreadyRecorded).toBe(true)
     expect(second.nextState.doseLogs.length).toBe(first.nextState.doseLogs.length)
   })
+
+  it('returns the exact patient-friendly I19 guidance and verified NHS + Moorfields sources for general pre-operative queries', () => {
+    const result = processUserMessage('How do I prepare for cataract surgery?', defaultState)
+    expect(result.matchedIntents).toEqual(['I19'])
+    expect(result.isFallback).toBe(false)
+    expect(result.isUrgentOverride).toBe(false)
+
+    const section = result.botMessage.structuredSections?.[0]
+    expect(section?.title).toBe('Preparing for your cataract surgery')
+    expect(section?.paragraphs).toContain('Before your operation:')
+    expect(section?.steps).toEqual([
+      'Read the instructions provided by your surgical team.',
+      'Attend your scheduled pre-operative assessment.',
+      'Check whether you have been asked to use any prescribed pre-operative eye drops.',
+      'Confirm your eating, drinking and medication instructions with your surgical team.',
+      'Arrange transport home, as you should not drive yourself following surgery.',
+    ])
+    expect(section?.afterStepsParagraphs?.[0]).toContain(
+      'Preparation requirements may differ depending on your anaesthetic, medication and individual clinical circumstances. Always follow the specific instructions provided by your hospital.'
+    )
+    expect(section?.sourceIds).toEqual(['nhs_cataract', 'moorfields_cataract'])
+    expect(result.botMessage.text).toContain('Preparing for your cataract surgery')
+    expect(result.botMessage.text).toContain('Always follow the specific instructions')
+  })
+
+  it('returns a dedicated safe follow-up response for pre-operative fasting or usual medication questions without advising stopping medication or universal fasting', () => {
+    const fastingQueries = [
+      'Can I eat before my operation?',
+      'Should I take my usual medication?',
+      'Can I drink water before cataract surgery?',
+      'Should I stop my blood thinners before my operation?',
+    ]
+
+    for (const q of fastingQueries) {
+      const result = processUserMessage(q, defaultState)
+      expect(result.matchedIntents).toEqual(['I19'])
+      const section = result.botMessage.structuredSections?.[0]
+      expect(section?.title).toBe(
+        'Eating, drinking and usual medication before cataract surgery'
+      )
+      const fullText = [
+        section?.title ?? '',
+        ...(section?.paragraphs ?? []),
+        ...(section?.steps ?? []),
+        ...(section?.afterStepsParagraphs ?? []),
+      ].join(' ')
+      expect(fullText).toMatch(/Do not independently stop your usual medication/i)
+      expect(fullText).toMatch(/pre-operative assessment|surgical team/i)
+      expect(fullText).not.toMatch(/fast for \d+ hours|stop taking your/i)
+    }
+  })
+
+  it('ensures pre-operative questions never incorrectly trigger post-operative medication schedules or recovery checklists', () => {
+    const preOpQueries = [
+      'What should I do prior to surgery?',
+      'How do I prepare for cataract surgery?',
+      'My operation is tomorrow. What should I do?',
+      'Can I eat before my operation?',
+      'Should I take my usual medication?',
+      'Do I need someone to take me home?',
+      'Should I take my usual tablets and eye drops before my surgery tomorrow?',
+    ]
+
+    for (const q of preOpQueries) {
+      const result = processUserMessage(q, defaultState)
+      expect(result.matchedIntents, `Pre-op query "${q}" must only match I19`).toEqual(['I19'])
+      expect(result.matchedIntents).not.toContain('I1')
+      expect(result.matchedIntents).not.toContain('I3')
+      expect(result.matchedIntents).not.toContain('I5')
+      expect(result.matchedIntents).not.toContain('I7')
+      expect(result.matchedIntents).not.toContain('I14')
+      expect(result.botMessage.text).not.toMatch(/Example Eye Drop|self-reported checklist/i)
+    }
+  })
+
+  it('preserves urgent clinical escalation (I16) over pre-operative questions when red-flag symptoms are present', () => {
+    const result = processUserMessage(
+      'My operation is tomorrow and I suddenly lost vision in my eye with severe pain',
+      defaultState
+    )
+    expect(result.isUrgentOverride).toBe(true)
+    expect(result.matchedIntents).toEqual(['I16'])
+    expect(result.botMessage.isUrgent).toBe(true)
+  })
 })
+

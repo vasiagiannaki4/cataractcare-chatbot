@@ -161,6 +161,10 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                     </ol>
                   )}
 
+                  {section.afterStepsParagraphs?.map((p, aIdx) => (
+                    <p key={`after-${aIdx}`}>{p}</p>
+                  ))}
+
                   {section.safetyNote && (
                     <div className="safety-callout" role="note">
                       <InfoIcon size={20} />

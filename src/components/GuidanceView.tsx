@@ -7,11 +7,12 @@ interface GuidanceViewProps {
   ttsSupported: boolean
   onSpeakText: (text: string) => void
   onOpenIntentInChat: (intentId: IntentId) => void
+  onAskQuestion: (prompt: string) => void
 }
 
 type CategoryFilter = 'all' | 'medication' | 'recovery' | 'safety'
 
-// Ordered with ophthalmologist-identified patient priorities first
+// Ordered with ophthalmologist-identified post-operative patient priorities first
 const GUIDANCE_ORDER: IntentId[] = [
   'I8', // Vision recovery
   'I4', // Eye drop administration & prescribed quantity
@@ -32,13 +33,22 @@ export const GuidanceView: React.FC<GuidanceViewProps> = ({
   ttsSupported,
   onSpeakText,
   onOpenIntentInChat,
+  onAskQuestion,
 }) => {
   const [filter, setFilter] = useState<CategoryFilter>('all')
   const g = content.guidanceScreen
+  const preOpIntent = content.intents.I19
 
   const items = GUIDANCE_ORDER.map((id) => content.intents[id]).filter((item) =>
     filter === 'all' ? true : item.category === filter
   )
+
+  const preOpSpeakable = [
+    preOpIntent.title,
+    ...preOpIntent.body,
+    ...(preOpIntent.steps ?? []),
+    ...(preOpIntent.afterStepsBody ?? []),
+  ].join(' ')
 
   return (
     <section aria-labelledby="guidance-heading">
@@ -75,6 +85,7 @@ export const GuidanceView: React.FC<GuidanceViewProps> = ({
             item.title,
             ...item.body,
             ...(item.steps ?? []),
+            ...(item.afterStepsBody ?? []),
             item.safetyNote ?? '',
           ].join(' ')
 
@@ -138,6 +149,54 @@ export const GuidanceView: React.FC<GuidanceViewProps> = ({
           )
         })}
       </div>
+
+      {/* Supplementary Pre-operative Guidance Prompt (keeps Home interface uncluttered) */}
+      <article
+        className="card card-surface"
+        style={{ marginTop: 20, marginBottom: 0 }}
+        aria-labelledby="pre-op-guidance-heading"
+        data-testid="pre-op-guidance-card"
+      >
+        <div className="card-header-row" style={{ marginBottom: 8 }}>
+          <h2 id="pre-op-guidance-heading" style={{ margin: 0 }}>
+            Before your surgery
+          </h2>
+          <span className="badge">Supplementary pre-operative guidance</span>
+        </div>
+        <p style={{ marginBottom: 12 }}>{preOpIntent.summary}</p>
+        <div className="chat-actions-row" style={{ marginTop: 0 }}>
+          <button
+            type="button"
+            id="guidance-prepare-surgery-btn"
+            className="btn btn-primary"
+            onClick={() => onAskQuestion('How do I prepare for surgery?')}
+          >
+            How do I prepare for surgery?
+          </button>
+          {ttsSupported && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => onSpeakText(preOpSpeakable)}
+            >
+              <SpeakerIcon size={18} />
+              {g.readAloudButton}
+            </button>
+          )}
+        </div>
+        <div className="source-links">
+          <span>{content.chat.sourcePrefix}</span>
+          {preOpIntent.sourceIds.map((srcId) => {
+            const src = content.sources[srcId]
+            if (!src) return null
+            return (
+              <a key={src.id} href={src.url} target="_blank" rel="noopener noreferrer">
+                {src.label}
+              </a>
+            )
+          })}
+        </div>
+      </article>
     </section>
   )
 }

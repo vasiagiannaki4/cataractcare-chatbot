@@ -739,6 +739,47 @@
         "Contact my care team",
         "When can I drive again?"
       ]
+    },
+    "I19": {
+      "id": "I19",
+      "category": "recovery",
+      "title": "Preparing for your cataract surgery",
+      "shortLabel": "Prepare for surgery",
+      "summary": "Supplementary pre-operative guidance covering hospital instructions, pre-operative assessment, drops, eating/drinking, medication, and transport home.",
+      "body": [
+        "Before your operation:"
+      ],
+      "steps": [
+        "Read the instructions provided by your surgical team.",
+        "Attend your scheduled pre-operative assessment.",
+        "Check whether you have been asked to use any prescribed pre-operative eye drops.",
+        "Confirm your eating, drinking and medication instructions with your surgical team.",
+        "Arrange transport home, as you should not drive yourself following surgery."
+      ],
+      "afterStepsBody": [
+        "Preparation requirements may differ depending on your anaesthetic, medication and individual clinical circumstances. Always follow the specific instructions provided by your hospital."
+      ],
+      "sourceIds": ["nhs_cataract", "moorfields_cataract"],
+      "followUpPrompts": [
+        "Can I eat before my operation?",
+        "Should I take my usual medication?",
+        "Do I need someone to take me home?"
+      ],
+      "fastingMedicationFollowUp": {
+        "title": "Eating, drinking and usual medication before cataract surgery",
+        "paragraphs": [
+          "Eating, drinking and medication instructions before cataract surgery depend on the type of anaesthetic or sedation planned for you and your individual health needs.",
+          "While cataract surgery under local anaesthetic often allows normal eating and drinking, some procedures (for example, with sedation or general anaesthetic) require specific fasting instructions.",
+          "Do not independently stop your usual medication, change prescribed doses, or follow a universal fasting schedule. Always confirm what to eat, drink and take with your pre-operative assessment clinic, surgical team, or anaesthetist."
+        ],
+        "safetyNote": "CataractCare cannot advise you to stop or alter regular medicines or give personal fasting times. Please check your hospital admission letter or contact your surgical team.",
+        "sourceIds": ["nhs_cataract", "moorfields_cataract"],
+        "followUpPrompts": [
+          "How do I prepare for cataract surgery?",
+          "Do I need someone to take me home?",
+          "Contact my care team"
+        ]
+      }
     }
   }
 }

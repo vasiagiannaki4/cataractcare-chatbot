@@ -131,7 +131,10 @@ html[data-display-mode='high-contrast'] {
   --shadow-composer: none;
 }
 
-/* Font size scaling up to 200% (WCAG 1.4.4) */
+/* Font size scaling up to 200% (WCAG 1.4.4)
+ * Desktop: 18px (Standard), 24px (Large), 36px (Extra-large = 200%)
+ * Mobile (<= 640px): 16px (Standard), 22px (Large), 32px (Extra-large = 200%)
+ */
 html[data-font-size='standard'] {
   font-size: 18px;
 }
@@ -142,6 +145,20 @@ html[data-font-size='large'] {
 
 html[data-font-size='xlarge'] {
   font-size: 36px;
+}
+
+@media (max-width: 640px) {
+  html[data-font-size='standard'] {
+    font-size: 16px;
+  }
+
+  html[data-font-size='large'] {
+    font-size: 22px;
+  }
+
+  html[data-font-size='xlarge'] {
+    font-size: 32px;
+  }
 }
 
 *,
@@ -175,6 +192,18 @@ h4 {
   margin-top: 0;
   font-weight: 700;
   overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.28rem;
+}
+
+h3 {
+  font-size: 1.1rem;
 }
 
 p,
@@ -1200,6 +1229,11 @@ html[data-font-size='xlarge'] .contacts-grid {
   margin-bottom: 6px;
 }
 
+/* Keep question input & send button comfortably visible above mobile virtual keyboards */
+.composer-form {
+  scroll-margin-bottom: 120px;
+}
+
 /* Unstick header on 200% zoom and mobile so reading area stays unobstructed */
 html[data-font-size='xlarge'] .app-header {
   position: static;
@@ -1213,12 +1247,41 @@ html[data-font-size='xlarge'] .app-header {
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 14px;
+    padding: 0 12px;
+  }
+
+  .disclaimer-bar {
+    padding: 6px 0;
+    font-size: 0.9rem;
+  }
+
+  .a11y-toolbar {
+    padding: 5px 0;
+  }
+
+  .a11y-toolbar-inner {
+    gap: 6px 10px;
+  }
+
+  .a11y-group-label {
+    font-size: 0.94rem;
+  }
+
+  /* Keep mobile button labels at 1rem (16px at Standard, scaling cleanly up to 200%) */
+  .btn,
+  .btn-sm {
+    font-size: 1rem;
+    padding: 8px 12px;
+  }
+
+  .app-header {
+    padding: 8px 0;
   }
 
   .header-inner {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
   }
 
   .brand-block,
@@ -1228,8 +1291,17 @@ html[data-font-size='xlarge'] .app-header {
     max-width: 100%;
   }
 
+  .brand-name {
+    font-size: 1.35rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.94rem;
+  }
+
   .header-actions {
     justify-content: stretch;
+    gap: 8px;
   }
 
   .header-actions .btn {
@@ -1237,17 +1309,125 @@ html[data-font-size='xlarge'] .app-header {
     width: 100%;
   }
 
+  .main-content {
+    padding: 12px 0 20px;
+  }
+
+  /* Mobile heading hierarchy: h1 = 24px (1.5rem), section h2 = 20–21.6px (1.25–1.35rem) */
+  h1,
+  .chat-panel-heading {
+    font-size: 1.5rem;
+  }
+
+  h2,
+  .section-sub-heading {
+    font-size: 1.3rem;
+  }
+
   .card,
   .chat-panel,
   .chat-composer-inline-card {
-    padding: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .chat-header-bar {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .chat-messages {
+    gap: 10px;
+    max-height: 420px;
+  }
+
+  .chat-bubble {
+    padding: 12px 14px;
+    max-width: 100%;
+  }
+
+  .chat-section {
+    padding: 12px 14px;
+  }
+
+  .chat-composer-attached {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .composer-input {
+    min-height: 50px;
+    padding: 10px 14px;
+    font-size: 1rem;
   }
 
   .composer-buttons {
     width: 100%;
+    gap: 8px;
   }
 
   .composer-buttons .btn {
     flex: 1 1 auto;
+    min-height: 48px;
+  }
+
+  .quick-prompts-box {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .nav-cards-section {
+    margin-top: 16px;
+  }
+
+  .nav-cards-grid {
+    gap: 10px;
+  }
+
+  .nav-card {
+    padding: 12px 14px;
+    min-height: 82px;
+  }
+
+  .recovery-day-banner {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .dose-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .contacts-grid,
+  .guidance-grid,
+  .two-col-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dialog-box {
+    padding: 16px;
+  }
+}
+
+/* Extra-narrow mobile safety (320px viewports & 200% zoom) */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .brand-block svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1.2rem;
+  }
+
+  .audio-control-cluster {
+    padding: 4px;
   }
 }

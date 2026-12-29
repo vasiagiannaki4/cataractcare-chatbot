@@ -643,6 +643,7 @@ export function App() {
               ttsSupported={ttsSupported}
               onSpeakText={handleSpeakText}
               onOpenIntentInChat={handleOpenIntentInChat}
+              onAskQuestion={handleUserMessage}
             />
           )}
 

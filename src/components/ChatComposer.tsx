@@ -28,9 +28,25 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   const [voiceTranscript, setVoiceTranscript] = useState('')
   const [voiceError, setVoiceError] = useState<string | null>(null)
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null)
+  const formRef = useRef<HTMLFormElement | null>(null)
 
   const speechSupported = isSpeechRecognitionSupported()
   const t = content.chat
+
+  const handleInputFocus = () => {
+    if (typeof window === 'undefined' || window.innerWidth > 768) return
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.setTimeout(() => {
+      if (formRef.current && typeof formRef.current.scrollIntoView === 'function') {
+        formRef.current.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'center',
+        })
+      }
+    }, 120)
+  }
 
   useEffect(() => {
     return () => {
@@ -248,7 +264,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
         </p>
       )}
 
-      <form className="composer-form" onSubmit={handleFormSubmit} noValidate>
+      <form ref={formRef} className="composer-form" onSubmit={handleFormSubmit} noValidate>
         <div className="composer-input-wrap">
           <label htmlFor="chat-question-input" className="composer-heading-row">
             <MessageIcon size={20} />
@@ -259,6 +275,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
             type="text"
             className="composer-input"
             value={inputText}
+            onFocus={handleInputFocus}
             onChange={(e) => {
               setInputText(e.target.value)
               if (inputError) setInputError(null)

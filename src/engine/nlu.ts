@@ -272,7 +272,48 @@ const INTENT_RULES: IntentRule[] = [
     keywords: ['follow-up', 'followup', 'appointment', 'booking', 'checkup'],
     minKeywordHits: 1,
   },
+  {
+    id: 'I19',
+    phrases: [
+      /\b(prepare|preparing|preparation|get ready|ready)\b.*\b(surgery|operation|cataract|procedure|theatre)\b/,
+      /\bwhat should i do\b.*\b(prior to|before|ahead of)\b.*\b(surgery|operation|procedure)\b/,
+      /\b(my|the)\s+(cataract\s+)?(surgery|operation|procedure)\s+is\s+(tomorrow|next week|soon|coming up|on\s+\w+)\b/,
+      /\b(before|prior to|ahead of)\s+(my|the)?\s*(cataract\s+)?(surgery|operation|procedure)\b/,
+      /\b(can i|should i|do i need to)\s+(eat|drink|fast|have breakfast|have food|have water)\b/,
+      /\b(fast|fasting|nil by mouth)\b/,
+      /\b(should i|can i|do i)\s+(take|stop|continue)\b.*\b(usual|regular|normal|daily)\s+(medication|medications|medicine|medicines|tablets?|pills?)\b/,
+      /\b(usual|regular|normal|daily)\s+(medication|medications|medicine|medicines|tablets?|pills?|blood thinners?)\b/,
+      /\b(someone|somebody|anyone|friend|family|relative|escort|transport|lift|ride)\b.*\b(take me home|pick me up|bring me home|get home|drive me home|come with me)\b/,
+      /\b(pre-?op|pre-?operative)\b/,
+    ],
+    keywords: [
+      'prepare for surgery',
+      'prior to surgery',
+      'before surgery',
+      'before my operation',
+      'pre-op',
+      'pre-operative',
+      'fasting',
+      'usual medication',
+      'take me home',
+    ],
+    minKeywordHits: 1,
+  },
 ]
+
+function isPreOpFastingOrMedicationQuery(normalized: string): boolean {
+  return (
+    /\b(eat|eating|drink|drinking|food|breakfast|water|tea|coffee|fast|fasting|nil by mouth)\b/.test(
+      normalized
+    ) ||
+    /\b(usual|regular|normal|daily|blood thinners?|warfarin|aspirin|tablets?|pills?)\b/.test(
+      normalized
+    ) ||
+    /\b(should i|can i|do i)\s+(take|stop|continue)\b.*\b(medication|medications|medicine|medicines|tablets?|pills?)\b/.test(
+      normalized
+    )
+  )
+}
 
 function isEducationalWarningSignQuery(normalized: string): boolean {
   return WARNING_SIGNS_EDUCATIONAL_PATTERNS.some((re) => re.test(normalized))
@@ -373,20 +414,48 @@ function resolveContextFollowUp(
 function buildDynamicSectionForIntent(
   intentId: IntentId,
   content: ClinicalContentBundle,
-  patientState: PatientDemoState
+  patientState: PatientDemoState,
+  normalizedInput = ''
 ): {
   title: string
   paragraphs: string[]
   steps?: string[]
+  afterStepsParagraphs?: string[]
   safetyNote?: string
   sourceIds: string[]
   extraActions?: ChatActionButton[]
+  overrideFollowUpPrompts?: string[]
 } {
   const intent = content.intents[intentId]
   const paragraphs = [...intent.body]
   const extraActions: ChatActionButton[] = []
   const todayKey = getTodayDateKey()
   const slots = getTodaysScheduledDoses(patientState, todayKey)
+
+  if (intentId === 'I19') {
+    if (
+      intent.fastingMedicationFollowUp &&
+      isPreOpFastingOrMedicationQuery(normalizedInput)
+    ) {
+      const sub = intent.fastingMedicationFollowUp
+      return {
+        title: sub.title,
+        paragraphs: sub.paragraphs,
+        safetyNote: sub.safetyNote,
+        sourceIds: sub.sourceIds,
+        overrideFollowUpPrompts: sub.followUpPrompts,
+      }
+    }
+
+    return {
+      title: intent.title,
+      paragraphs,
+      steps: intent.steps,
+      afterStepsParagraphs: intent.afterStepsBody,
+      safetyNote: intent.safetyNote,
+      sourceIds: intent.sourceIds,
+    }
+  }
 
   if (intentId === 'I1') {
     if (patientState.medications.length === 0) {
@@ -749,15 +818,30 @@ export function processUserMessage(
     .slice(0, 3)
     .map((item) => item.id)
 
-  const finalIntentIds: IntentId[] =
+  let finalIntentIds: IntentId[] =
     selectedIds.includes('I5') &&
     selectedIds.includes('I1') &&
     !/\b(schedule|next dose|due today)\b/.test(normalized)
       ? selectedIds.filter((id) => id !== 'I1')
       : selectedIds
 
+  // Ensure pre-operative questions do not incorrectly trigger post-op schedules, checklists, or driving rules
+  if (finalIntentIds.includes('I19')) {
+    const mentionsPostOpExplicitly =
+      /\b(after surgery|post-?op|dvla|missed my drop|forgot my drop|how do i put)\b/.test(
+        normalized
+      )
+    if (!mentionsPostOpExplicitly) {
+      finalIntentIds = ['I19']
+    } else {
+      finalIntentIds = finalIntentIds.filter(
+        (id) => !['I1', 'I3', 'I5', 'I7'].includes(id)
+      )
+    }
+  }
+
   const sections = finalIntentIds.map((id) =>
-    buildDynamicSectionForIntent(id, content, patientState)
+    buildDynamicSectionForIntent(id, content, patientState, normalized)
   )
 
   const actionMap = new Map<string, ChatActionButton>()
@@ -768,7 +852,9 @@ export function processUserMessage(
   }
 
   const primaryIntent = content.intents[finalIntentIds[0]]
-  for (const prompt of primaryIntent.followUpPrompts.slice(0, 3)) {
+  const followUpPrompts =
+    sections[0]?.overrideFollowUpPrompts ?? primaryIntent.followUpPrompts
+  for (const prompt of followUpPrompts.slice(0, 3)) {
     actionMap.set(`followup-${prompt}`, {
       id: `followup-${prompt}`,
       label: prompt,
@@ -787,7 +873,17 @@ export function processUserMessage(
   const spokenSummary =
     introPrefix +
     sections
-      .map((s) => `${s.title}. ${s.paragraphs.join(' ')}${s.steps ? ' ' + s.steps.join(' ') : ''}`)
+      .map((s) =>
+        [
+          `${s.title}.`,
+          ...s.paragraphs,
+          ...(s.steps ?? []),
+          ...(s.afterStepsParagraphs ?? []),
+          s.safetyNote ?? '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      )
       .join(' ')
 
   const botMessage: ChatMessage = {
@@ -800,6 +896,7 @@ export function processUserMessage(
       title: s.title,
       paragraphs: s.paragraphs,
       steps: s.steps,
+      afterStepsParagraphs: s.afterStepsParagraphs,
       safetyNote: s.safetyNote,
       sourceIds: s.sourceIds,
     })),

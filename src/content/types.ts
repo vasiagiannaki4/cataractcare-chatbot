@@ -29,6 +29,7 @@ export type IntentId =
   | 'I16'
   | 'I17'
   | 'I18'
+  | 'I19'
 
 export type ActiveView =
   | 'home'
@@ -54,10 +55,18 @@ export interface IntentContent {
   summary: string
   body: string[]
   steps?: string[]
+  afterStepsBody?: string[]
   safetyNote?: string
   sourceIds: string[]
   followUpPrompts: string[]
   priorityOphthalmologist?: boolean
+  fastingMedicationFollowUp?: {
+    title: string
+    paragraphs: string[]
+    safetyNote: string
+    sourceIds: string[]
+    followUpPrompts: string[]
+  }
 }
 
 export interface ContactEntry {
@@ -360,6 +369,7 @@ export interface ChatMessage {
     title: string
     paragraphs: string[]
     steps?: string[]
+    afterStepsParagraphs?: string[]
     safetyNote?: string
     sourceIds: string[]
   }[]
